@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}" href="../static/css/estilos.css">
+</head>
+<body>
+<header class="barra">
+    <strong th:text="${usuario.nombreEmpresa} ?: 'Administración'">Empresa</strong>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="secundario">Cerrar sesión</button>
+    </form>
+</header>
+<main class="contenido">
+    <h1>Bienvenido, <span th:text="${usuario.nombre}">Nombre</span></h1>
+    <p>Rol: <span th:text="${usuario.rol}">ROL</span></p>
+</main>
+</body>
+</html>

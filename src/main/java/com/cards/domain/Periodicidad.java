@@ -1,34 +1,28 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.cards.domain;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 
-/**
- *
- * @author jprfc
- */
 @Entity
-@Table(name="PERIODICIDAD_TB")
+@Table(name = "PERIODICIDAD_TB")
 public class Periodicidad {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="ID_PERIODICIDAD")
+    @Column(name = "ID_PERIODICIDAD")
     private Integer idPeriodicidad;
-    
-    @Column(name="NOMBRE", length = 100)
+
+    @Column(name = "NOMBRE", length = 100)
     private String nombrePeriodicidad;
-    
-    @Column (name="MESES", length = 100)
-    private String mesesPeriodicidad;
-    
-    @Column(name="PRECIO")
-    private Integer precioPeriodicidad;
-    
+
+    @Column(name = "MESES", nullable = false)
+    private Integer mesesPeriodicidad;
+
+    @Column(name = "PRECIO", precision = 10, scale = 2, nullable = false)
+    private BigDecimal precioPeriodicidad;
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="ID_ESTADO")
+    @JoinColumn(name = "ID_ESTADO")
     private Estado estado;
 
     public Integer getIdPeriodicidad() {
@@ -47,19 +41,19 @@ public class Periodicidad {
         this.nombrePeriodicidad = nombrePeriodicidad;
     }
 
-    public String getMesesPeriodicidad() {
+    public Integer getMesesPeriodicidad() {
         return mesesPeriodicidad;
     }
 
-    public void setMesesPeriodicidad(String mesesPeriodicidad) {
+    public void setMesesPeriodicidad(Integer mesesPeriodicidad) {
         this.mesesPeriodicidad = mesesPeriodicidad;
     }
 
-    public Integer getPrecioPeriodicidad() {
+    public BigDecimal getPrecioPeriodicidad() {
         return precioPeriodicidad;
     }
 
-    public void setPrecioPeriodicidad(Integer precioPeriodicidad) {
+    public void setPrecioPeriodicidad(BigDecimal precioPeriodicidad) {
         this.precioPeriodicidad = precioPeriodicidad;
     }
 
@@ -70,7 +64,4 @@ public class Periodicidad {
     public void setEstado(Estado estado) {
         this.estado = estado;
     }
-    
-    
-    
 }
